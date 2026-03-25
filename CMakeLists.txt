@@ -12,6 +12,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets LinguistTools)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets LinguistTools)
 
+
+
 set(TS_FILES FantasyHelp_en_US.ts)
 
 set(PROJECT_SOURCES
@@ -26,6 +28,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(FantasyHelp
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
+        datafetch.h datafetch.cpp
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET FantasyHelp APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
@@ -75,3 +78,7 @@ install(TARGETS FantasyHelp
 if(QT_VERSION_MAJOR EQUAL 6)
     qt_finalize_executable(FantasyHelp)
 endif()
+
+find_package(Qt6 COMPONENTS Core Network REQUIRED)
+
+target_link_libraries(FantasyHelp PRIVATE Qt6::Core Qt6::Network)

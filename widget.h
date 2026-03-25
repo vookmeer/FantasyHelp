@@ -2,6 +2,7 @@
 #define WIDGET_H
 
 #include <QWidget>
+#include "datafetch.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -19,5 +20,9 @@ public:
 
 private:
     Ui::Widget *ui;
+    DataFetch *df;
+
+private slots:
+    void onWNumber(int week);
 };
 #endif // WIDGET_H

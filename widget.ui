@@ -13,6 +13,11 @@
   <property name="windowTitle">
    <string>Widget</string>
   </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QTextEdit" name="teProba"/>
+   </item>
+  </layout>
  </widget>
  <resources/>
  <connections/>
